@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+    min-height: 100vh;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  .game-square {
+    @apply w-20 h-20 bg-slate-800/80 backdrop-blur-sm border-2 border-slate-600/50 rounded-xl;
+    @apply text-3xl font-bold text-white transition-all duration-300;
+    @apply hover:bg-slate-700/80 hover:border-slate-500/70 hover:scale-105 hover:shadow-lg;
+    @apply focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-slate-900;
+    @apply disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:bg-slate-800/80;
+  }
+
+  .player-x {
+    @apply text-blue-400 drop-shadow-lg;
+    text-shadow: 0 0 10px rgba(96, 165, 250, 0.5);
+  }
+
+  .player-o {
+    @apply text-red-400 drop-shadow-lg;
+    text-shadow: 0 0 10px rgba(248, 113, 113, 0.5);
+  }
+
+  .game-board {
+    @apply grid grid-cols-3 gap-4 p-8 bg-slate-900/60 backdrop-blur-md rounded-2xl;
+    @apply shadow-2xl border border-slate-700/50;
+  }
+
+  .status-card {
+    @apply flex items-center justify-center space-x-3 p-4 rounded-xl border backdrop-blur-sm;
+    @apply text-xl font-bold transition-all duration-300;
+  }
+
+  .winner-card {
+    @apply bg-green-900/80 border-green-600/50 text-green-100 animate-pulse-winner;
+  }
+
+  .draw-card {
+    @apply bg-orange-900/80 border-orange-600/50 text-orange-100 animate-pulse-winner;
+  }
+
+  .current-player-card {
+    @apply bg-slate-800/80 border-slate-600/50 text-slate-100;
+  }
+
+  .restart-button {
+    @apply flex items-center justify-center space-x-2 mx-auto px-8 py-4;
+    @apply bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800;
+    @apply text-white font-semibold rounded-xl transition-all duration-300;
+    @apply transform hover:scale-105 hover:shadow-xl focus:outline-none;
+    @apply focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-slate-900;
+    @apply shadow-lg active:scale-95;
+  }
+}
